@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Top 5 Netflix Series</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#e50914; --muted:#9aa4b2; --glass: rgba(255,255,255,0.03);
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial; margin:0; background:linear-gradient(180deg,#071028 0%, #071827 100%); color:#e6eef6; -webkit-font-smoothing:antialiased;}
+    .wrap{max-width:var(--max-width); margin:40px auto; padding:24px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    .logo{width:64px;height:64px;background:linear-gradient(135deg,#ff6b6b,#ff2d55);border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;color:white}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted); margin:6px 0 0}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+    .card{background:linear-gradient(180deg,var(--glass), rgba(255,255,255,0.02));border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column}
+    .poster{height:340px;background-size:cover;background-position:center}
+    .meta{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+    .title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .title{font-weight:700;font-size:16px}
+    .year{color:var(--muted);font-size:13px}
+    .desc{color:var(--muted);font-size:14px;line-height:1.35}
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tag{font-size:12px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);color:var(--muted)}
+    .actions{display:flex;gap:8px;margin-top:10px}
+    .btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn.watch{background:var(--accent);color:white}
+    .btn.info{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+
+    footer{margin-top:26px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* Lightbox */
+    .lb{position:fixed;inset:0;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;padding:30px}
+    .lb.open{display:flex}
+    .lb-card{max-width:900px;width:100%;background:#071827;border-radius:12px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .lb-card img{width:100%;height:100%;object-fit:cover;border-radius:8px}
+    .lb-content{color:#e6eef6}
+    .close{background:transparent;border:0;color:var(--muted);font-weight:600;cursor:pointer}
+
+    @media (max-width:720px){.lb-card{grid-template-columns:1fr}}
+
+    /* small helper */
+    .small{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">JAM</div>
+      <div>
+        <h1>My Top 5 Netflix Series</h1>
+        <p class="lead">A small showcase of my five favorite Netflix shows.</p>
+      </div>
+    </header>
+
+    <main>
+      <div class="grid" id="seriesGrid">
+        
+        <article class="card" data-title="Wednesday" data-year="2025" data-desc="A monstrous spree and an age-old murder mystery await Wednesday Addams at Nevermore Academy, a boarding school for teens with magical powers." data-img ="./miyerkules.jpg" >
+          <img src="./miyerkules.jpg" class="series-poster" alt="Please reload" />
+          <div class="meta">
+            <div class="title-row">
+              <div>
+                <div class="title">Wednesday</div>
+                <div class="year">2025 · 2 Seasons</div>
+              </div>
+              <div class="small">#1</div>
+            </div>
+            <div class="desc">A monstrous spree and an age-old murder mystery await Wednesday Addams at...</div>
+            <div class="tags">
+              <span class="tag">Teen</span>
+              <span class="tag">Mystery</span>
+              <span class="tag">Comedy</span>
+              <span class="tag">Crime</span>
+              <span class="tag">US</span>
+              <span class="tag">Fantasy</span>
+            </div>
+            <div class="actions">
+              <button class="btn watch" onclick="openLightbox(this)">Quick view</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Stranger Things" data-year="2025" data-desc="After a vicious attack at the Wheeler home, Mike and Nancy confront the cost of secrecy, while El and Hopper embark on a rescue mission." data-img="./strangerthings.jpg">
+          <img src="./strangerthings.jpg" class="series-poster" alt="Please reload" />
+          <div class="meta">
+            <div class="title-row">
+              <div>
+                <div class="title">Stranger Things</div>
+                <div class="year">2025 · 5 Seasons</div>
+              </div>
+              <div class="small">#2</div>
+            </div>
+            <div class="desc">After a vicious attack at the Wheeler home, Mike and Nancy confront the cost of...</div>
+            <div class="tags">
+              <span class="tag">Drama</span>
+              <span class="tag">Sci-Fi</span>
+              <span class="tag">Teen</span>
+              <span class="tag">US</span>
+              <span class="tag">Horror</span>
+            </div>
+            <div class="actions">
+              <button class="btn watch" onclick="openLightbox(this)">Quick view</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Chilling Adventures of Sabrina" data-year="2020" data-desc="Half-witch Sabrina os turning 16. But this milestone birthday comes with a decision: remain in the mortal realm or initiate into the Church of Night?" data-img="./sabrina.jpg">
+          <img src="./sabrina.jpg" class="series-poster" alt="Please reload" />
+          <div class="meta">
+            <div class="title-row">
+              <div>
+                <div class="title">Chilling Adventures of Sabrina</div>
+                <div class="year">2020 · 4 Parts</div>
+              </div>
+              <div class="small">#3</div>
+            </div>
+            <div class="desc">Half-witch Sabrina os turning 16. But this milestone birthday comes with a...</div>
+            <div class="tags">
+              <span class="tag">Teen</span>
+              <span class="tag">US</span>
+              <span class="tag">Horror</span>
+              <span class="tag">Fantasy</span>
+              <span class="tag">Based on Comics</span>
+            </div>
+            <div class="actions">
+              <button class="btn watch" onclick="openLightbox(this)">Quick view</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="ONE PIECE" data-year="2023" data-desc="He has elastic powers, a map and strong determination. But deadly foes and treacherous seas lie between him and his dreams of becoming a pirate king." data-img="./wanpis.jpg">
+          <img src="./wanpis.jpg" class="series-poster" alt="Please reload" />
+          <div class="meta">
+            <div class="title-row">
+              <div>
+                <div class="title">ONE PIECE</div>
+                <div class="year">2023 · 8 Episodes</div>
+              </div>
+              <div class="small">#4</div>
+            </div>
+            <div class="desc">He has elastic powers, a map and strong determination. But deadly foes and treacherous seas lie between him and his dreams of becoming a pirate king.</div>
+            <div class="tags">
+              <span class="tag">Action</span>
+              <span class="tag">US</span>
+              <span class="tag">Fantasy</span>
+              <span class="tag">Based on Manga</span>
+            </div>
+            <div class="actions">
+              <button class="btn watch" onclick="openLightbox(this)">Quick view</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-title="Riverdale" data-year="2023" data-desc="As police begin an investigation into Jason's death, Archie's guilt and Jughead's suspicions intensify. Betty struggles with her feelings for Archie." data-img="./riberdeyl.jpg">
+          <img src="./riberdeyl.jpg" class="series-poster" alt="Please reload" />
+          <div class="meta">
+            <div class="title-row">
+              <div>
+                <div class="title">Riverdale</div>
+                <div class="year">2023 · 7 Seasons</div>
+              </div>
+              <div class="small">#5</div>
+            </div>
+            <div class="desc">As police begin an investigation into Jason's death, Archie's guilt and Jughead's...</div>
+            <div class="tags">
+              <span class="tag">Drama</span>
+              <span class="tag">Teen</span>
+              <span class="tag">Mystery</span>
+              <span class="tag">Crime</span>
+              <span class="tag">US</span>
+              <span class="tag">Based on Comics</span>
+            </div>
+            <div class="actions">
+              <button class="btn watch" onclick="openLightbox(this)">Quick view</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Lightbox markup -->
+  <div class="lb" id="lightbox">
+    <div class="lb-card" role="dialog" aria-modal="true">
+      <img id="lb-img" src="" alt="Poster">
+      
+      <div class="lb-content">
+          <div>
+            <div id="lb-title" style="font-weight:700;font-size:18px"></div>
+            <div id="lb-year" class="small"></div>
+          </div>
+        <div id="lb-desc" style="margin-top:8px;color:var(--muted)"></div>
+        <div style="margin-top:12px;text-align:right;">
+            <button class="close" onclick="closeLightbox()">Close X</button>
+        </div>    
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(button){
+      const card = button.closest('.card');
+      const title = card.getAttribute('data-title');
+      const year = card.getAttribute('data-year');
+      const desc = card.getAttribute('data-desc');
+      const img = card.getAttribute('data-img');
+      document.getElementById('lb-img').src = img;
+      document.getElementById('lb-title').textContent = title;
+      document.getElementById('lb-year').textContent = year + ' · Netflix';
+      document.getElementById('lb-desc').textContent = desc;
+      document.getElementById('lightbox').classList.add('open');
+
+    }
+    function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+    function copyInfo(button){
+      const card = button.closest('.card');
+      const title = card.getAttribute('data-title');
+      const year = card.getAttribute('data-year');
+      const desc = card.getAttribute('data-desc');
+      navigator.clipboard.writeText(title + ' ('+year+') - '+desc).then(()=>{ alert('Info copied!'); }).catch(()=>{ alert('Could not copy'); });
+    }
+
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>

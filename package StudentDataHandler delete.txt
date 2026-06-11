@@ -1,0 +1,37 @@
+package StudentDataHandler;
+
+import com.mycompany.g3studentmanagementsystem.DeleteStudentPage;
+import java.awt.event.*;
+import javax.swing.*;
+
+public class DeleteStudentData implements ActionListener {
+    
+    private DeleteStudentPage deletestudent;
+    
+    public DeleteStudentData (DeleteStudentPage deletestudent){
+        this. deletestudent = deletestudent;
+        
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+         if (e.getSource() == deletestudent.btnDelete){
+	   deleteButton();
+    } 
+        else if (e.getSource() == deletestudent.btnCancel){
+          // cancelButton(); 
+    }
+    }
+    
+    private void deleteButton(){
+        
+     //   String studId = deletestudent.txtStudentId.getText();
+      //  String name = deletestudent.txtName.getText();
+      //  String section = deletestudent.txtSection.getText();
+      //  String gender = editstudent.txtGender.getText();
+       // String birthDate = editstudent.txtBirthDate.getText();
+       // String email = editstudent.txtEmail.getText();
+       // String grades = editstudent.txtGrades.getText();
+    }
+    
+}
